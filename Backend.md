@@ -1,0 +1,12 @@
+❌ 리액트로 요청 데이터 넘겨줄 때 검색결과 데이터 넘겨주기
+- 기존 
+  - Front에서 날짜를 Back으로 넘겨주면 DB에서 해당 데이터 다 검색해서 넘겨줌
+  - Front에서 필터링 해서 사용
+- 문제
+  - 넘어가는  데이터의 갯수가 너무 많아서.. 응답이 느린거 같음…..
+- 해결
+  - Back에서 DB검색한 결과 데이터만 넘겨주도록 함 (findByPlateAndYearAndMonthAndDay)
+- 추가로 해결해야할 거
+  - findByPlateLikeAndYearAndMonthAndDayAndSuddenAccGreaterThanEqual 을 개선...
+  - findByPlateLikeAndYearAndMonthAndDayAnd(SuddenAccGreaterThanEqualOrSuddenDepartureGreaterThanEqualOr...)
+  - 괄호안 처리......................
