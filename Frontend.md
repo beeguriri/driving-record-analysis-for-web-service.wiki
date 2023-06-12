@@ -2,10 +2,13 @@
 - 문제
   - 버튼을 클릭하면 url은 이동하나 페이지는 이동 안함
 - 원인
-  - route들의 정보 넣어둔 routemain 컴포넌트 import 안함...
-  - routes 는 < BrowserRouter>로 감싸주어야 함
+  - route들의 정보 넣어둔 RouteMain 컴포넌트 import 안함...
+  - routes 는 < BrowserRouter >로 감싸주어야 함
+  - Header와 Main 의 최상단에 RouteMain 컴포넌트 넣어주니 에러발생 
+     > cannot read properties of null (reading 'classlist') 
 - 해결
   - header와 main에서 공통으로 사용하므로 최상단에 BrowserRouter 사용
+  - RouteMain 컴포넌트에서 Main 컴포넌트 호출하므로 중복으로 넣지말자
 ```javascript
 <BrowserRouter>
     <div className="header">
