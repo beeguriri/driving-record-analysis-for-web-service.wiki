@@ -1,3 +1,25 @@
+### (해결) 리액트 링크 이동
+- 문제
+  - 버튼을 클릭하면 url은 이동하나 페이지는 이동 안함
+- 원인
+  - route들의 정보 넣어둔 routemain 컴포넌트 import 안함...
+  - routes 는 < BrowserRouter>로 감싸주어야 함
+- 해결
+  - header와 main에서 공통으로 사용하므로 최상단에 BrowserRouter 사용
+```javascript
+<BrowserRouter>
+    <div className="header">
+        <Header />
+    </div>
+    <div className="main">
+        <RouteMain />
+    </div>
+</BrowserRouter>
+```
+- 참고
+  - 웹페이지 링크 a 태그 : 클릭 시 페이지 새로 고침
+  - Link 컴포넌트 : History API를 통해 브라우저 주소의 경로만 바꿈
+
 ### (해결) 클러스터 클릭하면 해당데이터로 차트 그리기
 - 문제
   - 클러스터 클릭하면 그래프 누적해서 아래로 계속 그려짐
