@@ -5,6 +5,9 @@
 - 해결중
   - 아이디 중복 외에 검증은 리액트에서 처리 (이메일 입력양식, id, password, 이름의 공백 등)
   - 어노테이션을 통해 DB에 입력되지 않도록 2중 검증
+  - > .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<java.lang.Object> com.jupiter.springboot.controller.MemberController.join(com.jupiter.springboot.dto.MemberJoinDto) with 3 errors: [Field error in object 'memberJoinDto' on field 'email': rejected value []; codes [NotBlank.memberJoinDto.email,NotBlank.email,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberJoinDto.email,email]; arguments []; default message [email]]; default message [공백일 수 없습니다]] [Field error in object 'memberJoinDto' on field 'username': rejected value []; codes [NotBlank.memberJoinDto.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberJoinDto.username,username]; arguments []; default message [username]]; default message [공백일 수 없습니다]] [Field error in object 'memberJoinDto' on field 'password': rejected value []; codes [NotBlank.memberJoinDto.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberJoinDto.password,password]; arguments []; default message [password]]; default message [공백일 수 없습니다]] ]
+
+
 
 ### (해결중) 회원가입 시 예외처리도...
 
