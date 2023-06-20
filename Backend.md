@@ -1,20 +1,15 @@
-### (해결중) 시큐리티 적용
-- 원인
-  - json파일을 파싱 못함
-  - 폼로그인 시에는 로그인 확인
-
-### (해결중) 회원가입 검증 `@validated`
-- 원인
-  - joinDTO에 `@data` 어노테이션을 붙여줬을때는 검증 불가
-  - `@AllArgsConstructor` `@Getter` `@Setter` 붙여줬을때는 검증 가능
-- 해결중
-  - 아이디 중복 외에 검증은 리액트에서 처리 (이메일 입력양식, id, password, 이름의 공백 등)
-  - 어노테이션을 통해 DB에 입력되지 않도록 2중 검증
-  - > .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<java.lang.Object> com.jupiter.springboot.controller.MemberController.join(com.jupiter.springboot.dto.MemberJoinDto) with 3 errors: [Field error in object 'memberJoinDto' on field 'email': rejected value []; codes [NotBlank.memberJoinDto.email,NotBlank.email,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberJoinDto.email,email]; arguments []; default message [email]]; default message [공백일 수 없습니다]] [Field error in object 'memberJoinDto' on field 'username': rejected value []; codes [NotBlank.memberJoinDto.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberJoinDto.username,username]; arguments []; default message [username]]; default message [공백일 수 없습니다]] [Field error in object 'memberJoinDto' on field 'password': rejected value []; codes [NotBlank.memberJoinDto.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberJoinDto.password,password]; arguments []; default message [password]]; default message [공백일 수 없습니다]] ]
-
-
-
-### (해결중) 회원가입 시 예외처리도...
+### (해결) 회원가입, 회원수정 입력값 검증 `@valid`
+- 문제
+  - dto에서 @notempty로 지정한 필드, 컨트롤러에서 @valid로 검증하려고 했으나
+  - 검증없이 DB에 입력이 됨
+  - 필드값에 대한 검증은 리액트에서 하고, 아이디 중복여부만 스프링부트에서 검증함
+- 해결
+  - 컨트롤러에 @valid, 서비스단에서 실제로 입력이 이루어지므로 서비스에 @validate, 메서드에 @valid 붙여줌
+  - `@RestControllerAdvice`에 @ExceptionHandler(MethodArgumentNotValidException.class) 만들어줌
+  - 이때 Dto에는 `@Data` 어노테이션이 붙어있어야 함.
+  - 결과
+  - > 2023-06-20 12:23:02.207 ERROR 15644 --- [nio-8080-exec-4] c.j.s.exhandler.ExControllerAdvice : [exceptionHandler] ex [getMessage=createMember.params.email: 잘못된 이메일 형식, createMember.params.userid: 빈칸 허용 안함]
+  - > AxiosError {…}  response : ... data : code : "email" message :  "잘못된 이메일 형식" ...
 
 ### (해결) 리액트로 요청 데이터 넘겨줄 때 검색결과 데이터 넘겨주기
 - 기존 
@@ -45,3 +40,8 @@ List<Driving> findPlate(String year, String month, String day, int acc, int dep,
 - 추가문제 발견
   - 추출데이터 개수 검증을 위하여 MySQL에서 실행해봤을때 
   - 급출발이면 무조건 급가속으로 데이터 저장되어있는것을 확인 => 전처리 데이터 다시 보기!
+
+~~### (추후 개선 예정) 시큐리티 적용~~
+- ~~원인~~
+- ~~json파일을 파싱 못함~~
+- ~~폼로그인 시에는 로그인 확인~~
